@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Francis Muongi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: oklab(18.306% -0.0122 -0.04904);
+            color: #e6edf3;
+            font-family: 'Courier New', Courier, monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        /* Bubble Navigation Bar */
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #0d1117;
+            background-color: #ffffff;
+            padding: 9px 20px;
+            border-radius: 50px;
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: #4ade80;
+            transform: translateY(-2px);
+        }
+
+        /* Kali Terminal Window */
+        .terminal-window {
+            width: 100%;
+            max-width: 820px;
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+        }
+
+        /* Window Title Bar */
+        .terminal-header {
+            background-color: #21262d;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .window-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .btn-close { background-color: #ff5f56; }
+        .btn-min { background-color: #ffbd2e; }
+        .btn-max { background-color: #27c93f; }
+
+        .terminal-title {
+            color: #8b949e;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* Terminal Body */
+        .terminal-body {
+            padding: 1.5rem;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* Kali Prompt Colors */
+        .prompt-top { color: #38bdf8; }
+        .prompt-user { color: #ef4444; font-weight: bold; }
+        .prompt-path { color: #ffffff; font-weight: bold; }
+        .prompt-symbol { color: #38bdf8; font-weight: bold; }
+
+        /* Blinking Cursor */
+        .cursor {
+            display: inline-block;
+            width: 9px;
+            height: 1.1em;
+            background-color: #4ade80;
+            vertical-align: middle;
+            animation: blink 0.9s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Output Section (Hidden until command finishes) */
+        .output {
+            display: none;
+            margin-top: 1.2rem;
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .output-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #30363d;
+        }
+
+        .output-header img {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            border: 2px solid #4ade80;
+            object-fit: cover;
+        }
+
+        .output-name {
+            color: #4ade80;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .output-role {
+            color: #38bdf8;
+            font-size: 0.95rem;
+        }
+
+        .bio-text {
+            color: #c9d1d9;
+            margin-bottom: 1rem;
+        }
+
+        .section-label {
+            color: #4ade80;
+            font-weight: bold;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-tag {
+            background-color: rgba(74, 222, 128, 0.1);
+            border: 1px solid #4ade80;
+            color: #4ade80;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            .output-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .terminal-body {
+                font-size: 0.9rem;
+                padding: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}" class="active">About Me</a>
+        <a href="{{ url_for('portfolio') }}">Portfolio</a>
+        <a href="{{ url_for('blogs') }}">Blogs</a>
+        <a href="{{ url_for('contacts') }}">Contacts</a>
+        <a href="https://github.com/francismuongi-ctrl" target="_blank">GitHub</a>
+    </nav>
+
+    <!-- Terminal Window -->
+    <main class="terminal-window">
+        <div class="terminal-header">
+            <div class="window-buttons">
+                <span class="btn btn-close"></span>
+                <span class="btn btn-min"></span>
+                <span class="btn btn-max"></span>
+            </div>
+            <div class="terminal-title">francis@kali: ~/about-me</div>
+            <div style="width: 48px;"></div>
+        </div>
+
+        <div class="terminal-body">
+            <!-- Initial Command Prompt -->
+            <div>
+                <span class="prompt-top">┌──(</span><span class="prompt-user">francis㉿kali</span><span class="prompt-top">)-[</span><span class="prompt-path">~/about-me</span><span class="prompt-top">]</span><br>
+                <span class="prompt-top">└─</span><span class="prompt-symbol">$</span> <span id="typed-command"></span><span id="initial-cursor" class="cursor"></span>
+            </div>
+
+            <!-- Simulated Output -->
+            <div id="terminal-output" class="output">
+                <div class="output-header">
+                    <img src="{{ url_for('static', filename='images/Franc.png') }}" alt="Profile portrait of Francis Muongi, displayed in the About Me section alongside his professional roles.">
+                    <div>
+                        <div class="output-name">Francis Muongi</div>
+                        <div class="output-role">Network Administrator | Data Analyst | IT Support Technician</div>
+                    </div>
+                </div>
+
+                <p class="bio-text">
+                    > Hello there! Let us dive in to what it is that I do. Currently doing freelance on three core areas of Technology:
+                   <ol>
+  <li>Data analysis, visualization and presentation using Python, Excel, Tableau, Power Bi and Google Sheets. Pulling data from verified sources and turning it into a presentation. </li>
+  <li>Network Administration using CPT, Wireshark and Nmap- This is basic because I still have so much to learn and explore</li>
+  <li>IT Support:Currently fixing minor security breaches and setting up application softwares. </li>
+</ol>
+    
+                </p>
+                <p class="bio-text">
+                    > From configuring routers and troubleshooting Windows environments to helping people avoid security breaches, I enjoy solving technical problems end to end.
+                </p>
+
+                <div class="section-label">[+] CORE_SKILLS:</div>
+                <div class="skills-list">
+                    <span class="skill-tag">Network Administration</span>
+                    <span class="skill-tag">Linux / Kali</span>
+                    <span class="skill-tag">Data Analysis/Science</span>
+                    <span class="skill-tag">Python &amp; Flask</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">HTML / CSS /C /C++/ JavaScript</span>
+                </div>
+
+                <!-- Ready Prompt at Bottom -->
+                <div>
+                    <span class="prompt-top">┌──(</span><span class="prompt-user">francis㉿kali</span><span class="prompt-top">)-[</span><span class="prompt-path">~/about-me</span><span class="prompt-top">]</span><br>
+                    <span class="prompt-top">└─</span><span class="prompt-symbol">$</span> <span class="cursor"></span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Typing Animation Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const commandText = "whoami";
+            const typedElement = document.getElementById("typed-command");
+            const initialCursor = document.getElementById("initial-cursor");
+            const outputSection = document.getElementById("terminal-output");
+            let index = 0;
+
+            function typeCommand() {
+                if (index < commandText.length) {
+                    typedElement.textContent += commandText.charAt(index);
+                    index++;
+                    setTimeout(typeCommand, 140);
+                } else {
+                    // Pause briefly like pressing Enter, then reveal output
+                    setTimeout(() => {
+                        initialCursor.style.display = "none";
+                        outputSection.style.display = "block";
+                    }, 400);
+                }
+            }
+
+            // Start typing shortly after page loads
+            setTimeout(typeCommand, 500);
+        });
+    </script>
+
+</body>
+</html>

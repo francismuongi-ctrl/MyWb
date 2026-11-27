@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogs | Francis Muongi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: oklab(18.306% -0.0122 -0.04904);
+            color: #e6edf3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        /* Bubble Navigation Bar */
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #0d1117;
+            background-color: #ffffff;
+            padding: 9px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: #00ff88;
+            transform: translateY(-2px);
+        }
+
+        /* Blogs Container */
+        .blogs-container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .blogs-header {
+            color:#00ff88;
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .blogs-header h1 {
+            color: #00ff88;
+            font-size: 2rem;
+            font-family: 'Courier New', Courier, monospace;
+            margin-bottom: 8px;
+        }
+
+        .blogs-header p {
+            color: #8b949e;
+            font-size: 1rem;
+        }
+
+        /* Blog Cards Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
+        }
+
+        .blog-card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 14px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-4px);
+            border-color: #00ff88;
+            box-shadow: 0 8px 24px rgba(0, 255, 136, 0.15);
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #8b949e;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .blog-tag {
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+            border: 1px solid #00ff88;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .blog-card h2 {
+            color: #e6edf3;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .blog-card p {
+            color: #8b949e;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            text-decoration: none;
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 0.9rem;
+            font-family: 'Courier New', Courier, monospace;
+            align-self: flex-start;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About Me</a>
+        <a href="{{ url_for('portfolio') }}">Portfolio</a>
+        <a href="{{ url_for('blogs') }}" class="active">Blogs</a>
+        <a href="{{ url_for('contacts') }}">Contacts</a>
+        <a href="https://github.com/francismuongi-ctrl" target="_blank">GitHub</a>
+    </nav>
+
+    <!-- Main Blogs Section -->
+    <main class="blogs-container">
+        <div class="blogs-header">
+            <h1>&gt; Tech_Logs &amp; Articles</h1>
+            <p>Notes on Network Administration, Data Analysis, Linux, and Python automation.</p>
+        </div>
+
+        <div class="blog-grid">
+            <!-- Post 1 -->
+            <article class="blog-card">
+                <div>
+                    <div class="blog-meta">
+                        <span class="blog-tag">Networking</span>
+                        <span>Nov 2026</span>
+                    </div>
+                    <h2>Hardening Small Business Networks Against Common Threats</h2>
+                    <p>Practical steps for configuring VLANs, firewall rules, and basic traffic monitoring to keep local infrastructure resilient.</p>
+                </div>
+                <a href="#" class="read-more">Read article -&gt;</a>
+            </article>
+
+            <!-- Post 2 -->
+            <article class="blog-card">
+                <div>
+                    <div class="blog-meta">
+                        <span class="blog-tag">Python &amp; Flask</span>
+                        <span>Nov 2026</span>
+                    </div>
+                    <h2>Building a Developer Portfolio from Scratch with Flask</h2>
+                    <p>How to structure routes, Jinja2 templates, and custom dark-mode UI components without heavy frontend frameworks.</p>
+                </div>
+                <a href="#" class="read-more">Read article -&gt;</a>
+            </article>
+
+            <!-- Post 3 -->
+            <article class="blog-card">
+                <div>
+                    <div class="blog-meta">
+                        <span class="blog-tag">Data Analysis</span>
+                        <span>Oct 2026</span>
+                    </div>
+                    <h2>Cleaning Messy Datasets Faster with Python &amp; SQL</h2>
+                    <p>A workflow for spotting anomalies, handling missing values, and turning raw operational logs into clear reports.</p>
+                </div>
+                <a href="#" class="read-more">Read article -&gt;</a>
+            </article>
+        </div>
+    </main>
+
+</body>
+</html>

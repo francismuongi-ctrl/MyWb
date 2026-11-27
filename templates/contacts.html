@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts | Francis Muongi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: oklab(18.306% -0.0122 -0.04904);
+            color: #e6edf3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        /* Bubble Navigation Bar (Matches your About Me page) */
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #0d1117;
+            background-color: #ffffff;
+            padding: 9px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: #00ff88;
+            transform: translateY(-2px);
+        }
+
+        /* Your existing Contacts styles */
+        .contacts-container {
+            width: 100%;
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 35px;
+            background: rgba(13, 17, 23, 0.88);
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+        }
+
+        .contacts-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .contacts-header h1 {
+            color: #00ff88;
+            font-size: 2rem;
+            margin-bottom: 8px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .contacts-header p {
+            color: #8b949e;
+            font-size: 1rem;
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+        }
+
+        .contacts-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .info-card {
+            background: rgba(22, 27, 34, 0.9);
+            border: 1px solid #30363d;
+            padding: 15px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: #e6edf3;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-card:hover {
+            border-color: #00ff88;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.2);
+        }
+
+        .info-card span.label {
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .contacts-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contacts-form input,
+        .contacts-form textarea {
+            width: 100%;
+            padding: 12px 18px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            color: #e6edf3;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .contacts-form input:focus,
+        .contacts-form textarea:focus {
+            border-color: #00ff88;
+        }
+
+        .submit-btn {
+            background: #161b22;
+            color: #00ff88;
+            border: 1px solid #00ff88;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+        }
+
+        .submit-btn:hover {
+            background: #00ff88;
+            color: #0d1117;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+        }
+
+        .flash-msg {
+            background: rgba(0, 255, 136, 0.15);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About Me</a>
+        <a href="{{ url_for('portfolio') }}">Portfolio</a>
+        <a href="{{ url_for('blogs') }}">Blogs</a>
+        <a href="{{ url_for('contacts') }}" class="active">Contacts</a>
+        <a href="https://github.com/francismuongi-ctrl" target="_blank">GitHub</a>
+    </nav>
+
+    <div class="contacts-container">
+        <div class="contacts-header">
+            <h1>&gt; Get_In_Touch</h1>
+            <p>Have a question, project idea, or want to connect? Drop a message below.</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-msg">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="contacts-grid">
+            <!-- Direct Links -->
+            <div class="contacts-info">
+                <a href="mailto:francismuongi@gmail.com" class="info-card">
+                    <span class="label">Email:</span> francismuongi@gmail.com
+                </a>
+                <a href="https://github.com/francismuongi-ctrl" target="_blank" class="info-card">
+                    <span class="label">GitHub:</span> /francismuongi-ctrl
+                </a>
+                <a href="https://linkedin.com/in/francismuongi046967347/" target="_blank" class="info-card">
+                    <span class="label">LinkedIn:</span> /in/francismuongi046967347/
+                </a>
+            </div>
+
+            <!-- Message Form -->
+            <form class="contacts-form" method="POST" action="{{ url_for('contacts') }}">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <input type="text" name="subject" placeholder="Subject" required>
+                <textarea name="message" rows="5" placeholder="Your Message..." required></textarea>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

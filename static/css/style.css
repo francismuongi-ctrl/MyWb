@@ -1,0 +1,204 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Dark overlay + Laptop background image */
+    background: 
+        linear-gradient(rgba(10, 15, 28, 0.78), rgba(10, 15, 28, 0.85)),
+        url('/static/laptop-bg.png') no-repeat center center fixed;
+    background-size: cover;
+    color: #ffffff;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 40px 60px;
+}
+
+/* Left & Right Navigation Columns */
+.nav-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 85%;
+    z-index: 2;
+}
+
+.nav-column.left {
+    align-items: flex-start;
+}
+
+.nav-column.right {
+    align-items: flex-end;
+}
+
+/* White Bubble Buttons */
+.bubble-btn {
+    text-decoration: none;
+    color: #0f172a;
+    background-color: #ffffff;
+    border: 2px solid #ffffff;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+.bubble-btn:hover {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.25);
+}
+
+/* Center Profile Picture & Zoom Animation */
+.center-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.profile-wrapper {
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+    animation: zoomPulse 4s ease-in-out infinite;
+}
+
+.profile-pic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes zoomPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.07);
+    }
+}
+
+/* Keyboard Typing Effect for Name */
+.name-container {
+    margin-top: 24px;
+}
+
+.typing-name {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid #38bdf8;
+    width: 0;
+    animation: 
+        typing 3.5s steps(14, end) infinite alternate,
+        blinkCursor 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    0%, 15% {
+        width: 0;
+    }
+    70%, 100% {
+        width: 14ch;
+    }
+}
+
+@keyframes blinkCursor {
+    from, to {
+        border-color: transparent;
+    }
+    50% {
+        border-color: #38bdf8;
+    }
+}
+
+/* Continuous Roles Typing Loop */
+.roles-container {
+    margin-top: 12px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #38bdf8;
+    min-height: 1.6rem;
+}
+
+.role-cursor {
+    color: #ffffff;
+    animation: blinkCursor 0.75s step-end infinite;
+}
+
+/* Responsive Layout for Mobile */
+@media (max-width: 768px) {
+    body {
+        overflow-y: auto;
+        height: auto;
+    }
+
+    .container {
+        flex-direction: column;
+        gap: 30px;
+        padding: 40px 20px;
+    }
+
+    .nav-column {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        height: auto;
+    }
+
+    .center-content {
+        order: -1;
+    }
+
+    .profile-wrapper {
+        width: 210px;
+        height: 210px;
+    }
+}
+/* Ensure the dark background overlay doesn't block clicks */
+.overlay, .background-overlay {
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Bring your main content and bubble buttons to the front */
+.container, .bubble-btn {
+    position: relative;
+    z-index: 10;
+    display: inline-block; /* Ensures the whole bubble is clickable */
+    text-decoration: none;
+}
+/* Allows clicks to pass through any background/overlay layer */
+body::before, .overlay, .bg-overlay {
+    pointer-events: none;
+}
+
+/* Brings your links above everything else */
+a, .bubble-btn, nav {
+    position: relative;
+    z-index: 999;
+}

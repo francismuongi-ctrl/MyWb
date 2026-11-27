@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Francis Muongi | Portfolio</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: 
+                linear-gradient(hwb(223 1% 74% / 0.851), rgba(10, 15, 28, 0.92)),
+                url('laptop-bg.png') no-repeat center center fixed;
+            background-size: cover;
+            background-color: oklab(18.306% -0.0122 -0.04904);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 40px 60px;
+        }
+
+        /* Top Navigation Bar */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 50px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* White Bubble Buttons */
+        .bubble-btn {
+            text-decoration: none;
+            color: #0f172a;
+            background-color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .bubble-btn:hover, .bubble-btn.active {
+            background-color: transparent;
+            color: #ffffff;
+            border-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Header Section */
+        .portfolio-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .portfolio-header h1 {
+            color:#09a36f;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 2.3rem;
+            margin-bottom: 10px;
+        }
+
+        .portfolio-header p {
+            color: #38bdf8;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.1rem;
+        }
+
+        /* Filter Pills */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #ffffff;
+            color: #0f172a;
+            border-color: #ffffff;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background-color: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: #38bdf8;
+        }
+
+        .project-tag {
+            display: inline-block;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #38bdf8;
+            background-color: rgba(56, 189, 248, 0.12);
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 14px;
+            width: fit-content;
+        }
+
+        .project-card h2 {
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #cbd5e1;
+            font-size: 0.96rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .tech-stack span {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.8rem;
+            background-color: rgba(255, 255, 255, 0.08);
+            padding: 4px 10px;
+            border-radius: 6px;
+            color: #e2e8f0;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .card-btn {
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 50px;
+            background-color: #ffffff;
+            color: #0f172a;
+            transition: all 0.25s ease;
+        }
+
+        .card-btn:hover {
+            background-color: #38bdf8;
+            color: #0f172a;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 25px 20px;
+            }
+            .top-nav {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="top-nav">
+        <a href="/" class="bubble-btn">← Back Home</a>
+        <nav class="nav-links">
+            <a href="/about" class="bubble-btn">About me</a>
+            <a href="/portfolio" class="bubble-btn active">Portfolio</a>
+            <a href="/blogs" class="bubble-btn">Blogs</a>
+            <a href="/contacts" class="bubble-btn">Contacts</a>
+            <a href="https://github.com/francismuongi-ctrl" target="_blank" class="bubble-btn">Github</a>
+        </nav>
+    </header>
+
+    <!-- Page Title -->
+    <section class="portfolio-header">
+        <h1>&gt; <span style="color: #09a36f;">Francis_Muongi</span>.Portfolio</h1>
+        <p>Selected projects in Network Infrastructure, Data Analysis &amp; IT Support</p>
+    </section>
+
+    <!-- Category Filters -->
+    <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="network">Network Admin</button>
+        <button class="filter-btn" data-filter="data">Data Analysis</button>
+        <button class="filter-btn" data-filter="IT">IT Support Technician</button>
+    </div>
+
+    <!-- Project Cards -->
+    <main class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card" data-category="network">
+            <div>
+                <span class="project-tag">Network Admin</span>
+                <h2>Enterprise VLAN &amp; Firewall Segmentation</h2>
+                <p>Designed and deployed segmented VLAN architecture with automated firewall rules, DHCP failover, and real-time SNMP bandwidth monitoring.</p>
+                <div class="tech-stack">
+                    <span>Cisco IOS</span>
+                    <span>pfSense</span>
+                    <span>SNMP</span>
+                    <span>Linux</span>
+                </div>
+            </div>
+            <div class="card-actions">
+                <a href="https://github.com/francismuongi-ctrl" target="_blank" class="card-btn">View Topology / Code</a>
+            </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card" data-category="data">
+            <div>
+                <span class="project-tag">Data Analysis</span>
+                <h2>Network Traffic &amp; Anomaly Dashboard</h2>
+                <p>Analyzed packet logs and latency metrics using Python to detect bandwidth bottlenecks and visualize peak utilization trends.</p>
+                <div class="tech-stack">
+                    <span>Python</span>
+                    <span>Pandas</span>
+                    <span>Matplotlib</span>
+                    <span>Scikit-Learn</span>
+                </div>
+            </div>
+            <div class="card-actions">
+                <a href="https://github.com/francismuongi-ctrl" target="_blank" class="card-btn">View Notebook</a>
+            </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card" data-category="data">
+            <div>
+                <span class="project-tag">Data Analysis</span>
+                <h2>Interactive Business KPI Tracker</h2>
+                <p>Cleaned multi-source sales and operations datasets to build automated reporting pipelines and predictive trend models.</p>
+                <div class="tech-stack">
+                    <span>Python</span>
+                    <span>SQL</span>
+                    <span>Excel</span>
+                    <span>Tableau</span>
+                    <span>Power BI</span>
+                </div>
+            </div>
+            <div class="card-actions">
+                <a href="https://github.com/francismuongi-ctrl" target="_blank" class="card-btn">View Project</a>
+            </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card" data-category="web">
+            <div>
+                <span class="project-tag">IT Support &amp; Technician</span>
+                <h2>Backup CLI</h2>
+                <p>Installation, configuration and maintenance of Software Systems.</p>
+                <p>File management, troubleshooting and support of software and hardware issues.</p>
+                <p>Installation and configuration of network devices.</p>
+                <p>Maintenance of computer systems and networks.</p>
+                <div class="tech-stack">
+                    <span>Active Directory</span>
+                    <span>Windows Server</span>
+                    <span>Windows CLI</span>
+                    <span>Linux CLI</span>
+                </div>
+            </div>
+            <div class="card-actions">
+                <a href="https://github.com/francismuongi-ctrl" target="_blank" class="card-btn">View Repository</a>
+            </div>
