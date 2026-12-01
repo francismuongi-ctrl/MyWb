@@ -1,22 +1,18 @@
 import os
-from flask import Flask, render_template, request, redirect, url_for, session # type: ignore
+import sqlite3
+from flask import Flask, render_template, request, redirect, url_for, session  # type: ignore
 
 app = Flask(__name__)
 
 app.secret_key = os.environ.get('SECRET_KEY', 'mylokosecretkii!')
-ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', '12A3E34B4B5S5S56D6D6D7T7T7T7&!')
-
-import sqlite3
-from flask import Flask, render_template, request, redirect, url_for # type: ignore
-
-app = Flask(__name__)
-ADMIN_PASSWORD = "12A3E34B4B5S5S56D6D6D7T7T7T7&!" 
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'local-dev-password')
 
 # database connection and initialization
 def init_db():
     conn = sqlite3.connect('blog.db')
     c = conn.cursor()
     c.execute('''
+
         CREATE TABLE IF NOT EXISTS articles (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             title TEXT NOT NULL,
