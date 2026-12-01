@@ -47,7 +47,7 @@
             transform: translateY(-2px);
         }
 
-        /* Blogs Container */
+        
         .blogs-container {
             width: 100%;
             max-width: 900px;
@@ -71,7 +71,7 @@
             font-size: 1rem;
         }
 
-        /* Blog Cards Grid */
+    
         .blog-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -143,7 +143,6 @@
 </head>
 <body>
 
-    <!-- Navigation -->
     <nav>
         <a href="{{ url_for('home') }}">Home</a>
         <a href="{{ url_for('about') }}">About Me</a>
@@ -151,9 +150,9 @@
         <a href="{{ url_for('blogs') }}" class="active">Blogs</a>
         <a href="{{ url_for('contacts') }}">Contacts</a>
         <a href="https://github.com/francismuongi-ctrl" target="_blank">GitHub</a>
+         <a href="{{ url_for('write') }}">Write Article</a>
     </nav>
 
-    <!-- Main Blogs Section -->
     <main class="blogs-container">
         <div class="blogs-header">
             <h1>&gt; Tech_Logs &amp; Articles</h1>
@@ -161,7 +160,7 @@
         </div>
 
         <div class="blog-grid">
-            <!-- Articles loaded dynamically from SQLite -->
+            
             {% for article in articles %}
             <article class="blog-card">
                 <div>

@@ -1,9 +1,9 @@
-{% extends "index.html" %}
+{% extends "base.html" %}
 
 {% block content %}
 <div class="write-container" style="max-width: 800px; margin: 40px auto; padding: 20px;">
     
-    <!-- Header with Logout Button -->
+    
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
         <h2>Write a New Article</h2>
         <a href="{{ url_for('logout') }}" style="color: #d9534f; text-decoration: none; font-weight: bold;">Log Out</a>
@@ -37,7 +37,6 @@
             >
         </div>
 
-        <!-- Main Content Field -->
         <div style="display: flex; flex-direction: column; gap: 5px;">
             <label for="content" style="font-weight: bold;">Article Content</label>
             <textarea 
@@ -50,7 +49,6 @@
             ></textarea>
         </div>
 
-        <!-- Action Buttons -->
         <div style="display: flex; gap: 15px; align-items: center; margin-top: 10px;">
             <button 
                 type="submit" 

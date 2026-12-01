@@ -119,7 +119,6 @@ def logout():
 
 @app.route('/write', methods=['GET', 'POST'])
 def write():
-    # Kick unauthorized visitors to the login page
     if not session.get('logged_in'):
         return redirect(url_for('login'))
 
