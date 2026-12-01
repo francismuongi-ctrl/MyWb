@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="single-article-container" style="max-width: 800px; margin: 40px auto; padding: 20px; line-height: 1.7;">
+
+    <!-- Back to Blogs Navigation Link -->
+    <div style="margin-bottom: 20px;">
+        <a href="{{ url_for('blogs') }}" style="text-decoration: none; color: #007bff; font-weight: bold;">
+            &larr; Back to All Articles
+        </a>
+    </div>
+
+    <!-- Article Header -->
+    <header style="border-bottom: 1px solid #ddd; padding-bottom: 15px; margin-bottom: 25px;">
+        <h1 style="margin-bottom: 10px; font-size: 2.2rem;">{{ article['title'] }}</h1>
+        
+        <!-- Optional Date / Author Metadata (Remove if your table doesn't store dates) -->
+        {% if article['date_posted'] %}
+            <p style="color: #666; font-size: 0.95rem; margin: 0;">
+                Published on {{ article['date_posted'] }}
+            </p>
+        {% endif %}
+    </header>
+
+    <!-- Main Article Content -->
+    <!-- 'white-space: pre-wrap' preserves paragraphs and line breaks from your write.html textarea -->
+    <div class="article-body" style="font-size: 1.1rem; white-space: pre-wrap;">{{ article['content'] }}</div>
+
+    <!-- Bottom Navigation -->
+    <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; display: flex; justify-content: space-between;">
+        <a href="{{ url_for('blogs') }}" style="text-decoration: none; color: #007bff; font-weight: bold;">
+            &larr; Back to All Articles
+        </a>
+        <a href="{{ url_for('blogs') }}" style="text-decoration: none; color: #666;">
+        </a>
+    </footer>
+
+</article>
+{% endblock %}
+
+<article class="full-post">
+    <h1>{{ article['title'] }}</h1>
+    <div class="post-body" style="white-space: pre-wrap;">{{ article['content'] }}</div>
+    <a href="{{ url_for('blogs') }}" class="read-link"><- Back to blogs</a>
+</article>

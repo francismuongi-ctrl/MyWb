@@ -54,7 +54,7 @@
         }
 
         .blogs-header {
-            color:#00ff88;
+            color: #00ff88;
             text-align: center;
             margin-bottom: 2.5rem;
         }
@@ -161,44 +161,16 @@
         </div>
 
         <div class="blog-grid">
-            <!-- Post 1 -->
+            <!-- Articles loaded dynamically from SQLite -->
+            {% for article in articles %}
             <article class="blog-card">
                 <div>
-                    <div class="blog-meta">
-                        <span class="blog-tag">Networking</span>
-                        <span>Nov 2026</span>
-                    </div>
-                    <h2>Hardening Small Business Networks Against Common Threats</h2>
-                    <p>Practical steps for configuring VLANs, firewall rules, and basic traffic monitoring to keep local infrastructure resilient.</p>
+                    <h2>{{ article['title'] }}</h2>
+                    <p>{{ article['summary'] }}</p>
                 </div>
-                <a href="#" class="read-more">Read article -&gt;</a>
+                <a href="{{ url_for('read_article', article_id=article['id']) }}" class="read-more">Read article -&gt;</a>
             </article>
-
-            <!-- Post 2 -->
-            <article class="blog-card">
-                <div>
-                    <div class="blog-meta">
-                        <span class="blog-tag">Python &amp; Flask</span>
-                        <span>Nov 2026</span>
-                    </div>
-                    <h2>Building a Developer Portfolio from Scratch with Flask</h2>
-                    <p>How to structure routes, Jinja2 templates, and custom dark-mode UI components without heavy frontend frameworks.</p>
-                </div>
-                <a href="#" class="read-more">Read article -&gt;</a>
-            </article>
-
-            <!-- Post 3 -->
-            <article class="blog-card">
-                <div>
-                    <div class="blog-meta">
-                        <span class="blog-tag">Data Analysis</span>
-                        <span>Oct 2026</span>
-                    </div>
-                    <h2>Cleaning Messy Datasets Faster with Python &amp; SQL</h2>
-                    <p>A workflow for spotting anomalies, handling missing values, and turning raw operational logs into clear reports.</p>
-                </div>
-                <a href="#" class="read-more">Read article -&gt;</a>
-            </article>
+            {% endfor %}
         </div>
     </main>
 

@@ -1,0 +1,75 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="write-container" style="max-width: 800px; margin: 40px auto; padding: 20px;">
+    
+    <!-- Header with Logout Button -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Write a New Article</h2>
+        <a href="{{ url_for('logout') }}" style="color: #d9534f; text-decoration: none; font-weight: bold;">Log Out</a>
+    </div>
+
+    <!-- Article Submission Form -->
+    <form action="{{ url_for('write') }}" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+        
+        <!-- Title Field -->
+        <div style="display: flex; flex-direction: column; gap: 5px;">
+            <label for="title" style="font-weight: bold;">Article Title</label>
+            <input 
+                type="text" 
+                id="title" 
+                name="title" 
+                placeholder="Enter an engaging title..." 
+                required 
+                style="padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px;"
+            >
+        </div>
+
+        <!-- Optional Summary/Subtitle Field (Remove if your database only uses title & content) -->
+        <div style="display: flex; flex-direction: column; gap: 5px;">
+            <label for="summary" style="font-weight: bold;">Short Summary (Optional)</label>
+            <input 
+                type="text" 
+                id="summary" 
+                name="summary" 
+                placeholder="A brief 1-2 sentence preview for your blog feed..." 
+                style="padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px;"
+            >
+        </div>
+
+        <!-- Main Content Field -->
+        <div style="display: flex; flex-direction: column; gap: 5px;">
+            <label for="content" style="font-weight: bold;">Article Content</label>
+            <textarea 
+                id="content" 
+                name="content" 
+                rows="15" 
+                placeholder="Write your full article here..." 
+                required 
+                style="padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; font-family: inherit;"
+            ></textarea>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display: flex; gap: 15px; align-items: center; margin-top: 10px;">
+            <button 
+                type="submit" 
+                style="padding: 12px 24px; font-size: 16px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;"
+            >
+                Publish Article
+            </button>
+            <a href="{{ url_for('blogs') }}" style="color: #666; text-decoration: none;">Cancel</a>
+        </div>
+
+    </form>
+</div>
+{% endblock %}
+
+<form method="POST">
+    <input type="password" name="password" placeholder="Admin Password" required><br>
+    <input type="text" name="title" placeholder="Article Title" required><br>
+    <textarea name="summary" placeholder="Short summary for the card..." required></textarea><br>
+    <textarea name="content" rows="15" placeholder="Write your full article here..." required></textarea><br>
+    <button type="submit">Publish Article</button>
+    <a href="{{ url_for('logout') }}">Log Out</a>
+</form>

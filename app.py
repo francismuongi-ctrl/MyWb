@@ -1,7 +1,37 @@
-from flask import Flask, render_template, request, flash, redirect, url_for
+import os
+from flask import Flask, render_template, request, redirect, url_for, session # type: ignore
 
 app = Flask(__name__)
-app.secret_key = "your_secret_key_here"  # Needed for flash
+
+app.secret_key = os.environ.get('SECRET_KEY', 'mylokosecretkii!')
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', '12A3E34B4B5S5S56D6D6D7T7T7T7&!')
+
+import sqlite3
+from flask import Flask, render_template, request, redirect, url_for # type: ignore
+
+app = Flask(__name__)
+ADMIN_PASSWORD = "12A3E34B4B5S5S56D6D6D7T7T7T7&!" 
+
+# database connection and initialization
+def init_db():
+    conn = sqlite3.connect('blog.db')
+    c = conn.cursor()
+    c.execute('''
+        CREATE TABLE IF NOT EXISTS articles (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            summary TEXT NOT NULL,
+            content TEXT NOT NULL
+        )
+    ''')
+    conn.commit()
+    conn.close()
+
+init_db()
+from flask import Flask, render_template, request, flash, redirect, url_for  # type: ignore
+
+app = Flask(__name__)
+app.secret_key = "mylokosecretkii!"
 
 PROFILE = {
     "name": "Francis Muongi",
@@ -53,9 +83,72 @@ def about():
 def portfolio():
     return render_template("portfolio.html", profile=PROFILE, projects=PROJECTS)
 
-@app.route("/blogs")
+
+@app.route('/blogs')
 def blogs():
-    return render_template("blogs.html", profile=PROFILE, posts=BLOG_POSTS)
+    conn = sqlite3.connect('blog.db')
+    conn.row_factory = sqlite3.Row
+    articles = conn.execute('SELECT * FROM articles ORDER BY id DESC').fetchall()
+    conn.close()
+    return render_template('blogs.html', articles=articles)
+
+
+@app.route('/article/<int:article_id>')
+def read_article(article_id):
+    conn = sqlite3.connect('blog.db')
+    conn.row_factory = sqlite3.Row
+    article = conn.execute('SELECT * FROM articles WHERE id = ?', (article_id,)).fetchone()
+    conn.close()
+    return render_template('article.html', article=article)
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    error = None
+    if request.method == 'POST':
+        if request.form.get('password') == ADMIN_PASSWORD:
+            session['logged_in'] = True
+            return redirect(url_for('write'))
+        else:
+            error = 'Incorrect password.'
+    return render_template('login.html', error=error)
+
+@app.route('/logout')
+def logout():
+    session.pop('logged_in', None)
+    return redirect(url_for('blogs'))
+
+@app.route('/write', methods=['GET', 'POST'])
+def write():
+    # Kick unauthorized visitors to the login page
+    if not session.get('logged_in'):
+        return redirect(url_for('login'))
+
+    if request.method == 'POST':
+        title = request.form['title']
+        content = request.form['content']
+        # Save to SQLite database here
+        return redirect(url_for('blogs'))
+        
+    return render_template('write.html')
+
+@app.route('/write', methods=['GET', 'POST'])
+def write_article():
+    if request.method == 'POST':
+        if request.form['password'] != ADMIN_PASSWORD:
+            return "Wrong password!", 403
+            
+        title = request.form['title']
+        summary = request.form['summary']
+        content = request.form['content']
+
+        conn = sqlite3.connect('blog.db')
+        conn.execute('INSERT INTO articles (title, summary, content) VALUES (?, ?, ?)',
+                     (title, summary, content))
+        conn.commit()
+        conn.close()
+        return redirect(url_for('blogs'))
+
+    return render_template('write.html')
 
 @app.route('/contacts', methods=['GET', 'POST'])
 def contacts():
@@ -65,7 +158,7 @@ def contacts():
         subject = request.form.get('subject')
         message = request.form.get('message')
 
-        # Print to terminal for testing (or connect Flask-Mail / Formspree here)
+        # Print to terminal for testing
         print(f"New message from {name} ({email}) - {subject}: {message}")
 
         flash('Message sent! Thank you for reaching out.')
