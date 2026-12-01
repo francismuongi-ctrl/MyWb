@@ -158,7 +158,7 @@ def contacts():
         subject = request.form.get('subject')
         message = request.form.get('message')
 
-        # Print to terminal for testing
+        # terminal testing
         print(f"New message from {name} ({email}) - {subject}: {message}")
 
         flash('Message sent! Thank you for reaching out.')

@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "index.html" %}
 
 {% block content %}
 <article class="single-article-container" style="max-width: 800px; margin: 40px auto; padding: 20px; line-height: 1.7;">
@@ -14,7 +14,7 @@
     <header style="border-bottom: 1px solid #ddd; padding-bottom: 15px; margin-bottom: 25px;">
         <h1 style="margin-bottom: 10px; font-size: 2.2rem;">{{ article['title'] }}</h1>
         
-        <!-- Optional Date / Author Metadata (Remove if your table doesn't store dates) -->
+        <!-- Optional Date / Author Metadata  -->
         {% if article['date_posted'] %}
             <p style="color: #666; font-size: 0.95rem; margin: 0;">
                 Published on {{ article['date_posted'] }}
