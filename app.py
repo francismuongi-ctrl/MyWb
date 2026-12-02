@@ -75,9 +75,20 @@ def home():
 def about():
     return render_template("about.html", profile=PROFILE)
 
-@app.route("/portfolio")
+@app.route('/portfolio')
 def portfolio():
-    return render_template("portfolio.html", profile=PROFILE, projects=PROJECTS)
+    projects = [
+        {
+            "title": "Kenya AI Adoption Data Analysis (2022–2026)",
+            "description": "Data analysis project tracking generative AI user growth, tool rankings, and use-case trends in Kenya using Python, pandas, and matplotlib.",
+            "tech": ["Python", "Pandas", "Matplotlib", "Data Analysis"],
+            "github_url": "https://github.com/francismuongi-ctrl/kenya-ai-adoption-data-analysis",
+            "image": "images/kenya_ai_chart.png"  
+        }
+        
+    ]
+    return render_template('portfolio.html', projects=projects)
+
 
 
 @app.route('/blogs')
